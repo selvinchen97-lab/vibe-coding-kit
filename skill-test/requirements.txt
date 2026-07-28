@@ -1,0 +1,12 @@
+# === standalone_agent.py 核心依赖 ===
+langchain>=1.2
+langchain-core>=1.2
+langchain-deepseek>=1.0
+pyyaml>=6.0
+requests>=2.32
+html2text>=2025.4
+python-dotenv>=1.2
+
+# === 传递依赖（由以上包自动安装，此处仅作记录） ===
+# pydantic>=2.0
+# typing-extensions>=4.0
