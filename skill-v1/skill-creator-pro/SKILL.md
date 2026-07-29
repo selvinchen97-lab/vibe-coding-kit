@@ -33,7 +33,9 @@ Based on paradigm, decide what goes into scripts/, references/, and assets/.
 Use the paradigm-specific resource heuristics from `references/paradigms/{paradigm}.md`.
 
 **Phase 3 — Generate Skill**
-Scaffold with `scripts/init_skill_pro.py <name> --path <dir> --paradigm <paradigm>`.
+Scaffold with `scripts/init_skill_pro.py <name> --paradigm <paradigm>`.
+By default, new skills are written to `../skill-build/<skill-name>/`.
+Use `--path <dir>` only when the user explicitly wants a different parent directory.
 Then replace all template wording with real content from Phase 1 and 2.
 
 **Phase 4 — Validate**

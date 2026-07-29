@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = Path('/Users/mac/.claude/skills/skill-benchmark')
+BASE = Path(__file__).resolve().parents[1]
 
 
 def test_run_real_benchmark_accepts_builtin_claude_cli_adapter(tmp_path):

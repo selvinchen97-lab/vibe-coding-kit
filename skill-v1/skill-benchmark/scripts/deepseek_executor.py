@@ -9,7 +9,7 @@ DeepSeek Executor Adapter for skill-benchmark
     --prompt-file /tmp/.../prompt.json \\
     --model deepseek-chat \\
     --run-kind baseline|with-skill \\
-    --skill ./skills/document-summarizer
+    --skill ../skill-build/my-skill-name
 
 输出 JSON:
   {
@@ -89,7 +89,7 @@ READ_FILE_TOOL = {
             "properties": {
                 "file_path": {
                     "type": "string",
-                    "description": "Relative path from project root, e.g. skills/document-summarizer/SKILL.md"
+                    "description": "Relative path from project root, e.g. skill-build/my-skill-name/SKILL.md"
                 }
             },
             "required": ["file_path"],

@@ -22,13 +22,19 @@ If these answers are fuzzy, stop and tighten the scope first.
 Run the initialization script:
 
 ```bash
-python3 /Users/mac/.claude/skills/skill-creator-pro/scripts/init_skill_pro.py my-skill-name --path ~/.claude/skills --resources references
+python3 skill-creator-pro/scripts/init_skill_pro.py my-skill-name --resources references
 ```
 
 This creates:
 - `SKILL.md` with the recommended structure
 - `agents/openai.yaml` for routing metadata
 - `references/` directory for detailed documentation
+
+By default, the generated skill is stored under:
+
+```text
+skill-build/my-skill-name/
+```
 
 ### Step 3: Customize the Core (2 minutes)
 

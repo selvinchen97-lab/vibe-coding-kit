@@ -210,12 +210,17 @@ def build_resources_section(resources: list[str]) -> str:
 
 
 def main() -> int:
+    default_path = Path(__file__).resolve().parents[2] / "skill-build"
     parser = argparse.ArgumentParser(
         description="Create a review-ready skill scaffold with paradigm-specific templates.",
-        epilog="Example: %(prog)s my-tool --path ~/.claude/skills --paradigm operator",
+        epilog="Example: %(prog)s my-tool --paradigm operator",
     )
     parser.add_argument("skill_name", help="New skill name (will be normalized to hyphen-case)")
-    parser.add_argument("--path", required=True, help="Parent directory for the new skill")
+    parser.add_argument(
+        "--path",
+        default=str(default_path),
+        help="Parent directory for the new skill. Default: skill-v1/skill-build",
+    )
     parser.add_argument("--paradigm", default="", help=f"Primary paradigm: {', '.join(sorted(VALID_PARADIGMS))}")
     parser.add_argument("--resources", default="", help="Override resource dirs (comma-separated). If omitted, uses paradigm defaults.")
     args = parser.parse_args()

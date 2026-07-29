@@ -1,6 +1,6 @@
 from pathlib import Path
 
-BASE = Path('/Users/mac/.claude/skills/skill-creator-pro')
+BASE = Path(__file__).resolve().parents[1]
 
 
 def test_request_templates_reference_exists():

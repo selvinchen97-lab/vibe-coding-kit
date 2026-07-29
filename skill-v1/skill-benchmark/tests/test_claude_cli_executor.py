@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path('/Users/mac/.claude/skills/skill-benchmark/scripts')))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import claude_cli_executor as mod
 
 
@@ -12,14 +12,14 @@ def test_parse_stream_detects_switch_model_attempt_only_without_tool_result():
             'type': 'assistant',
             'message': {
                 'content': [
-                    {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': '/Users/mac/.claude/skills/switch-model/SKILL.md'}},
+                    {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': 'skills/switch-model/SKILL.md'}},
                     {'type': 'tool_use', 'name': 'mcp__llm-router__get_team_config', 'input': {'team_name': 'review-team'}},
                 ]
             }
         }),
         json.dumps({'type': 'result', 'result': 'final answer with claim decomposition, disagreement, and arbitration'})
     ]
-    parsed = mod.parse_stream_lines(lines, '/Users/mac/.claude/skills/switch-model')
+    parsed = mod.parse_stream_lines(lines, 'skills/switch-model')
     assert parsed['trace_signals']['skill_attempted'] is True
     assert parsed['trace_signals']['team_mode_attempted'] is True
     assert parsed['trace_signals']['skill_triggered'] is False
@@ -32,7 +32,7 @@ def test_parse_stream_without_skill_keeps_flags_false():
         json.dumps({'type': 'assistant', 'message': {'content': []}}),
         json.dumps({'type': 'result', 'result': 'plain baseline output'})
     ]
-    parsed = mod.parse_stream_lines(lines, '/Users/mac/.claude/skills/switch-model')
+    parsed = mod.parse_stream_lines(lines, 'skills/switch-model')
     assert parsed['trace_signals']['skill_triggered'] is False
     assert parsed['trace_signals']['team_mode_used'] is False
 
@@ -66,7 +66,7 @@ def test_timeout_preserves_partial_trace_signals():
         'type': 'assistant',
         'message': {
             'content': [
-                {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': '/Users/mac/.claude/skills/switch-model/SKILL.md'}},
+                {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': 'skills/switch-model/SKILL.md'}},
                 {'type': 'tool_use', 'name': 'mcp__llm-router__get_team_config', 'input': {'team_name': 'review-team'}},
                 {'type': 'text', 'text': 'Claim decomposition\\nDisagreement\\nArbitration'},
             ]
@@ -87,7 +87,7 @@ def test_timeout_preserves_partial_trace_signals():
         original_read = Path.read_text
         Path.read_text = lambda self: '{"text":"hello"}'
         try:
-            data = mod.run(prompt_file, 'sonnet', 'with-skill', '/Users/mac/.claude/skills/switch-model')
+            data = mod.run(prompt_file, 'sonnet', 'with-skill', 'skills/switch-model')
         finally:
             Path.read_text = original_read
     finally:
@@ -131,7 +131,7 @@ def test_parse_stream_collects_assistant_text_without_result_event():
             }
         })
     ]
-    parsed = mod.parse_stream_lines(lines, '/Users/mac/.claude/skills/switch-model')
+    parsed = mod.parse_stream_lines(lines, 'skills/switch-model')
     assert 'Claim decomposition' in parsed['output_text']
     assert 'Disagreement' in parsed['output_text']
     assert 'Arbitration' in parsed['output_text']

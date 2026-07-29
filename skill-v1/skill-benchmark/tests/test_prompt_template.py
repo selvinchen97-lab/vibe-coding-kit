@@ -1,7 +1,7 @@
 from pathlib import Path
 
-BENCH = Path('/Users/mac/.claude/skills/skill-benchmark')
-CREATOR = Path('/Users/mac/.claude/skills/skill-creator-pro')
+BENCH = Path(__file__).resolve().parents[1]
+CREATOR = BENCH.parent / 'skill-creator-pro'
 
 
 def test_benchmark_has_prompt_template_asset():

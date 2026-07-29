@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SKILL_DIR = Path('/Users/mac/.claude/skills/skill-creator-pro')
+SKILL_DIR = Path(__file__).resolve().parents[1]
 
 
 def test_skill_routes_paradigm_selection_before_restructure():

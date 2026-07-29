@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-BASE = Path('/Users/mac/.claude/skills/skill-benchmark')
+BASE = Path(__file__).resolve().parents[1]
 
 
 def test_sync_benchmark_outputs_generates_summary_and_trend(tmp_path):

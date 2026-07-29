@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path('/Users/mac/.claude/skills/skill-benchmark/scripts')))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import claude_cli_executor as exec_mod
 import judge_real_results as judge_mod
 
@@ -13,13 +13,13 @@ def test_parse_stream_marks_attempted_but_not_confirmed_on_tool_use_only():
             'type': 'assistant',
             'message': {
                 'content': [
-                    {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': '/Users/mac/.claude/skills/switch-model/SKILL.md'}},
+                    {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': 'skills/switch-model/SKILL.md'}},
                     {'type': 'tool_use', 'name': 'mcp__llm-router__get_team_config', 'input': {'team_name': 'review-team'}},
                 ]
             }
         })
     ]
-    parsed = exec_mod.parse_stream_lines(lines, '/Users/mac/.claude/skills/switch-model')
+    parsed = exec_mod.parse_stream_lines(lines, 'skills/switch-model')
     assert parsed['trace_signals']['skill_attempted'] is True
     assert parsed['trace_signals']['team_mode_attempted'] is True
     assert parsed['trace_signals']['skill_triggered'] is False
@@ -32,7 +32,7 @@ def test_parse_stream_confirms_when_tool_result_follows():
             'type': 'assistant',
             'message': {
                 'content': [
-                    {'type': 'tool_use', 'id': 'toolu_1', 'name': 'Read', 'input': {'file_path': '/Users/mac/.claude/skills/switch-model/SKILL.md'}},
+                    {'type': 'tool_use', 'id': 'toolu_1', 'name': 'Read', 'input': {'file_path': 'skills/switch-model/SKILL.md'}},
                     {'type': 'tool_use', 'id': 'toolu_2', 'name': 'mcp__llm-router__get_team_config', 'input': {'team_name': 'review-team'}},
                 ]
             }
@@ -48,7 +48,7 @@ def test_parse_stream_confirms_when_tool_result_follows():
         }),
         json.dumps({'type': 'result', 'result': 'final answer'})
     ]
-    parsed = exec_mod.parse_stream_lines(lines, '/Users/mac/.claude/skills/switch-model')
+    parsed = exec_mod.parse_stream_lines(lines, 'skills/switch-model')
     assert parsed['trace_signals']['skill_triggered'] is True
     assert parsed['trace_signals']['team_mode_used'] is True
 
@@ -57,7 +57,7 @@ def test_judge_real_results_uses_confirmed_not_attempted_signals(tmp_path):
     raw = tmp_path / 'raw.json'
     raw.write_text(json.dumps({
         'run_id': 'run-1',
-        'skill_targets': ['/Users/mac/.claude/skills/switch-model'],
+        'skill_targets': ['skills/switch-model'],
         'models': ['sonnet'],
         'runs': [
             {
